@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import AmbientScene from './components/AmbientScene.jsx';
+const AmbientScene = lazy(() => import('./components/AmbientScene.jsx'));
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -83,7 +83,7 @@ function App() {
         y: 28, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 0.18,
       });
 
-      gsap.to('.hero-art-canvas', {
+      gsap.to('.scene-image', {
         yPercent: 12, scale: 1.075, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.1 },
       });
@@ -151,7 +151,7 @@ function App() {
           </div>
         </div>
         <div className="hero-atmosphere" aria-hidden="true"><div className="hero-moon" /><div className="hero-fog hero-fog-one" /><div className="hero-fog hero-fog-two" /><div className="hero-vignette" /></div>
-        <AmbientScene reduced={reduced} />
+        <Suspense fallback={null}><AmbientScene reduced={reduced} /></Suspense>
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-copy">
