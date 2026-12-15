@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const discordInvite = import.meta.env.VITE_DISCORD_INVITE || '';
+const discordInvite = import.meta.env.VITE_DISCORD_INVITE || 'https://discord.gg/26kWMDbDf';
 
 const particles = Array.from({ length: 28 }, (_, index) => ({
   left: `${(index * 37 + 13) % 100}%`,
@@ -34,9 +34,8 @@ function BrandMark() {
   return <a className="brand" href="#home" aria-label="Zombi Nation, torna all'inizio"><span className="brand-seal"><span>Z</span><i /></span><span className="brand-wordmark"><b>ZOMBI</b><em>NATION</em></span></a>;
 }
 
-function DiscordLink({ className = '', children, onMissing }) {
-  const href = discordInvite || '#discord';
-  return <a className={className} href={href} onClick={discordInvite ? undefined : (event) => { event.preventDefault(); onMissing?.(); }} aria-disabled={!discordInvite}>{children}</a>;
+function DiscordLink({ className = '', children }) {
+  return <a className={className} href={discordInvite} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
 function Icon({ name }) {
@@ -54,7 +53,6 @@ function Particles({ reduced }) {
 function App() {
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [notice, setNotice] = useState('');
   const enterAnimation = reduced ? { opacity: 1 } : { opacity: 1, y: 0 };
 
   useEffect(() => {
@@ -89,10 +87,6 @@ function App() {
     };
   }, [reduced]);
 
-  function showDiscordNotice() {
-    setNotice('Il link Discord verrà attivato appena inserito in .env.local.');
-    window.setTimeout(() => setNotice(''), 3500);
-  }
 
   return <main id="home">
     <div className="scroll-progress" aria-hidden="true" />
@@ -104,7 +98,7 @@ function App() {
         <a href="#community" onClick={() => setMenuOpen(false)}>LA COMMUNITY</a>
         <a href="#pilastri" onClick={() => setMenuOpen(false)}>COSA TROVERAI</a>
         <a href="#codice" onClick={() => setMenuOpen(false)}>I NOSTRI VALORI</a>
-        <DiscordLink className="nav-discord" onMissing={showDiscordNotice}>DISCORD <span>↗</span></DiscordLink>
+        <DiscordLink className="nav-discord">DISCORD <span>↗</span></DiscordLink>
       </nav>
     </header>
 
@@ -164,7 +158,6 @@ function App() {
     </section>
 
     <footer className="site-footer"><BrandMark /><span className="footer-copy">UNA COMMUNITY ITALIANA PER WOW: FOREVER</span><a href="#home" className="back-top">TORNA SU ↑</a><span className="footer-legal">ZOMBI NATION È UNA COMMUNITY FAN-MADE. WORLD OF WARCRAFT È UN MARCHIO DI BLIZZARD ENTERTAINMENT.</span></footer>
-    <div className={`notice-toast ${notice ? 'visible' : ''}`} role="status" aria-live="polite">{notice}</div>
   </main>;
 }
 
