@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap');
-
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #eceee5;
@@ -22,8 +20,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; scroll-padding-top: 84px; background: var(--ink); }
 body { margin: 0; min-width: 320px; background: var(--ink); }
-body::selection { color: #10150b; background: var(--acid); }
+::selection { color: #10150b; background: var(--acid); }
 button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 main { position: relative; overflow: clip; }
