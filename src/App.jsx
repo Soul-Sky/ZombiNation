@@ -115,7 +115,7 @@ function App() {
         <motion.h1 id="hero-title" initial={{ opacity: 0, y: 28 }} animate={enterAnimation} transition={{ duration: .85, delay: .2, ease: [.2,.7,.2,1] }}>NON SOPRAVVIVERE DA SOLO.<br /><span>DIVENTA PARTE DELLA NATION<span className="title-dot">.</span></span></motion.h1>
         <motion.p className="hero-description" initial={{ opacity: 0, y: 12 }} animate={enterAnimation} transition={{ duration: .6, delay: .56 }}>Una community italiana, un'unica identità. Raid, avventure, bottini e una gilda costruita dai giocatori, per i giocatori.</motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={enterAnimation} transition={{ duration: .55, delay: .72 }}>
-          <DiscordLink className="button-toxic" onMissing={showDiscordNotice}><span>ENTRA NELLA COMMUNITY</span><b>↗</b></DiscordLink>
+          <DiscordLink className="button-toxic"><span>ENTRA NELLA COMMUNITY</span><b>↗</b></DiscordLink>
           <a className="button-quiet" href="#community"><span className="play-mark">↓</span> SCOPRI LA GILDA</a>
         </motion.div>
         <div className="hero-signature"><span className="signature-rule" />NATI NEL BUIO. UNITI NELLA LOTTA.</div>
@@ -153,7 +153,7 @@ function App() {
 
     <section className="final-call" id="discord">
       <div className="final-fog" /><div className="final-seal" aria-hidden="true">Z<span>N</span></div>
-      <div className="final-content"><div className="section-index"><span>04</span> <i /> TROVA IL TUO POSTO</div><h2>LA NATION<br /><span>TI STA ASPETTANDO.</span></h2><p>Le avventure sono migliori quando non le affronti da solo.<br />Trova il tuo posto tra i non morti.</p><DiscordLink className="button-toxic final-button" onMissing={showDiscordNotice}><span>UNISCITI A ZOMBI NATION</span><b>↗</b></DiscordLink><span className="final-caption">UNA COMMUNITY ITALIANA <i /> WOW FOREVER</span></div>
+      <div className="final-content"><div className="section-index"><span>04</span> <i /> TROVA IL TUO POSTO</div><h2>LA NATION<br /><span>TI STA ASPETTANDO.</span></h2><p>Le avventure sono migliori quando non le affronti da solo.<br />Trova il tuo posto tra i non morti.</p><DiscordLink className="button-toxic final-button"><span>UNISCITI A ZOMBI NATION</span><b>↗</b></DiscordLink><span className="final-caption">UNA COMMUNITY ITALIANA <i /> WOW FOREVER</span></div>
       <div className="final-claw claw-left" aria-hidden="true" /><div className="final-claw claw-right" aria-hidden="true" />
     </section>
 
