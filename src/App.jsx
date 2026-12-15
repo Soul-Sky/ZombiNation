@@ -94,7 +94,8 @@ function App() {
     window.setTimeout(() => setNotice(''), 3500);
   }
 
-  return <main id="home">\n    <div className="scroll-progress" aria-hidden="true" />
+  return <main id="home">
+    <div className="scroll-progress" aria-hidden="true" />
     <div className="ambient ambient-top" aria-hidden="true" />
     <header className="site-header">
       <BrandMark />
