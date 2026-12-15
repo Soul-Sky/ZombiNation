@@ -1,5 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import AmbientScene from './components/AmbientScene.jsx';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const discordInvite = import.meta.env.VITE_DISCORD_INVITE || '';
 
@@ -53,12 +57,45 @@ function App() {
   const [notice, setNotice] = useState('');
   const enterAnimation = reduced ? { opacity: 1 } : { opacity: 1, y: 0 };
 
+  useEffect(() => {
+    if (reduced) return undefined;
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.85, touchMultiplier: 1.05 });
+    const syncScroll = () => ScrollTrigger.update();
+    const raf = (time) => lenis.raf(time * 1000);
+    lenis.on('scroll', syncScroll);
+    gsap.ticker.add(raf);
+
+    const motionContext = gsap.context(() => {
+      gsap.to('.scroll-progress', {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'max', scrub: 0.25 },
+      });
+      gsap.to('.hero-art-canvas', {
+        yPercent: 11, scale: 1.035, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
+      });
+      gsap.to('.hero-wordmark-bg', {
+        yPercent: 24, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 },
+      });
+    }, document.querySelector('#home'));
+
+    return () => {
+      motionContext.revert();
+      lenis.off('scroll', syncScroll);
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
+  }, [reduced]);
+
   function showDiscordNotice() {
     setNotice('Il link Discord verrà attivato appena inserito in .env.local.');
     window.setTimeout(() => setNotice(''), 3500);
   }
 
   return <main id="home">
+    <div className="scroll-progress" aria-hidden="true" />
     <div className="ambient ambient-top" aria-hidden="true" />
     <header className="site-header">
       <BrandMark />
@@ -73,7 +110,7 @@ function App() {
 
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-backdrop" aria-hidden="true"><div className="fog fog-a" /><div className="fog fog-b" /><div className="hero-vignette" /></div>
-      <Particles reduced={reduced} />
+      <Particles reduced={reduced} />\n      <AmbientScene reduced={reduced} />
       <div className="hero-art-stage" aria-label="Zombi Nation: un non morto tende la mano verso chi guarda">
         <div className="hero-art-canvas">
           <img className="scene-image" src="/images/zombie-reach-scene.jpg" alt="Uno zombie dagli occhi verdi tende il braccio verso chi guarda" fetchPriority="high" />

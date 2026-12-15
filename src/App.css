@@ -77,3 +77,11 @@
 .hero-art-stage::after{z-index:3;pointer-events:none}
 @media(max-width:760px){.hero-art-stage{top:68px;left:-1%;right:-1%;height:250px;aspect-ratio:auto;overflow:hidden}.hero-art-canvas{inset:auto;top:0;bottom:0;left:50%;right:auto;width:auto;height:100%;aspect-ratio:1672/500;transform:translateX(-50%)}}
 @media(max-width:390px){.hero-art-stage{height:238px}}
+
+
+/* Cinematic motion layer: lightweight WebGL spores and scroll progress. */
+.scroll-progress{position:fixed;z-index:100;inset:0 auto auto 0;width:100%;height:2px;transform:scaleX(0);transform-origin:left center;pointer-events:none;background:linear-gradient(90deg,#6d9d27,#c8ff6a 55%,#f0ffd7);box-shadow:0 0 12px #a6f52d88}
+.ambient-3d{position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;opacity:.76;mix-blend-mode:screen}
+.ambient-3d canvas{display:block;width:100%!important;height:100%!important}
+@media(max-width:760px){.ambient-3d{opacity:.48}}
+@media(prefers-reduced-motion:reduce){.scroll-progress,.ambient-3d{display:none}}
