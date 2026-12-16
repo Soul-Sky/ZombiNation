@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useMotionValue, useSpring } from 'motion/react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AmbientScene from './components/AmbientScene.jsx';
+const AmbientScene = lazy(() => import('./components/AmbientScene.jsx'));
 
 const discordInvite = import.meta.env.VITE_DISCORD_INVITE || 'https://discord.gg/26kWMDbDf';
 
@@ -147,7 +147,7 @@ function App() {
     <section className="hero" ref={heroRef} onPointerMove={moveHero}>
       <div className="hero-backdrop" />
       <div className="hero-vignette" />
-      <AmbientScene reduced={reduced} />
+      <Suspense fallback={null}><AmbientScene reduced={reduced} /></Suspense>
       <ParticleField />
       <div className="hero-gridlines" aria-hidden="true" />
       <div className="hero-content">
