@@ -165,7 +165,7 @@ function App() {
           <div className="figure-aura" />
           <div className="figure-ring ring-a" /><div className="figure-ring ring-b" />
           <div className="figure-orbit"><span/><span/><span/></div>
-          <img className="hero-figure" src="/images/zombi-mascot.png" alt="La mascotte non morta di Zombi Nation" />
+          <img className="hero-figure" src="/images/zombi-mascot.svg" alt="La mascotte non morta di Zombi Nation" />
           <div className="figure-stamp"><span>ZN</span><i>THE UNDEAD NATION</i></div>
           <div className="figure-coordinate">41° 54' N / AZEROTH</div>
           <div className="figure-scanline" />
