@@ -1,27 +1,30 @@
-# Zombi Nation — WoW Forever
+# Zombi Nation — WoW: Forever
 
-Landing page per la community italiana Zombi Nation.
+Homepage cinematografica per la community italiana Zombi Nation. Il sito presenta la community e rimanda al suo Discord; non simula accessi, iscrizioni, statistiche o strumenti della gilda.
 
-## Stack
-- React 19 + Vite
-- Motion for UI transitions
-- Three.js, React Three Fiber and Drei for the decorative WebGL scene
-- GSAP + ScrollTrigger for cinematic scroll sequences
-- Lenis for smooth scrolling
+## Avvio locale
 
-## Local development
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
-Set `VITE_DISCORD_INVITE` in `.env.local` to activate the Discord buttons. Do not commit private tokens or secrets.
+Il link Discord è impostato direttamente nel codice e presente in header, hero, invito finale e footer.
 
-## Build
+## Build e anteprima
+
 ```bash
 npm run build
 npm run preview
 ```
 
-The decorative WebGL scene and GSAP/Lenis effects respect the user's reduced-motion preference. The static hero artwork remains the fallback visual.
+## Struttura
+
+- `src/components/SiteHeader.jsx`: navigazione desktop e menu mobile.
+- `src/components/Hero.jsx`: ingresso, testo e mascotte statica.
+- `src/components/CommunitySections.jsx`: leggenda, gilda, loot/DKP e motivi per unirsi.
+- `src/components/SiteFooter.jsx`: navigazione e invito Discord.
+- `public/images/zombi-mascot.webp`: artwork fornito, ottimizzato per la hero.
+- `public/images/zombi-mark.webp`: ritaglio della mascotte usato nel marchio.
+
+La mascotte non si muove e non ha parallasse. Le particelle ambientali, la nebbia e le animazioni dei contenuti rispettano `prefers-reduced-motion`. Regole DKP, punteggi, requisiti, calendario e modalità di assegnazione restano da definire con la gilda e non sono presentati come attivi.

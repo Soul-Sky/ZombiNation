@@ -1,16 +1,12 @@
 # Motion stack — Zombi Nation
 
 ## Runtime
-- **Motion**: component transitions and in-view UI reveals.
-- **Three.js + React Three Fiber + Drei**: transparent WebGL layer with floating spores and low-poly rune fragments.
-- **GSAP + ScrollTrigger**: hero artwork parallax and page reading-progress indicator.
-- **Lenis**: smooth wheel scrolling, synchronized with GSAP's ticker and ScrollTrigger.
+- **GSAP + ScrollTrigger**: reading-progress indicator and subtle section reveals.
+- **Lenis**: wheel-scroll smoothing, synchronized with GSAP's ticker.
+- A small canvas layer draws ambient particles over the hero. The artwork and mascot remain static.
 
 ## Performance and accessibility
-- WebGL uses a capped device-pixel ratio and disables antialiasing to reduce GPU cost.
-- The 3D layer is decorative and never captures pointer input.
-- WebGL and cinematic scroll effects are disabled when `prefers-reduced-motion` is active.
-- The static hero artwork remains the primary visual and fallback.
-
-## Optional tools deliberately not added
-Theatre.js needs an authored timeline and Rive needs a real `.riv` asset; neither is a runtime requirement for this landing page. React Bits, Magic UI and Aceternity UI are component collections, not a single required runtime dependency; reuse individual patterns only when they fit the existing visual system.
+- The particle canvas caps device-pixel ratio at 1.5 and uses fewer particles on small screens.
+- Reduced-motion preferences disable Lenis and freeze the particle canvas.
+- The character image has no float, zoom, pointer parallax or scroll transform.
+- No WebGL scene is loaded for decorative effects.
