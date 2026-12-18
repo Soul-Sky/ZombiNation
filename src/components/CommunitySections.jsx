@@ -8,7 +8,7 @@ export function Legend() {
   return (
     <section className="legend section-shell" id="lore" aria-labelledby="legend-title">
       <div className="legend-composition" data-reveal>
-        <div className="legend-mark"><img src="/images/zombi-skull-logo.svg" alt="" width="512" height="512" loading="lazy" /></div>
+        <div className="legend-mark"><img src="/images/zombi-mark.webp" alt="" width="500" height="500" loading="lazy" /></div>
         <span className="legend-orbit orbit-one" /><span className="legend-orbit orbit-two" />
         <span className="legend-side-note">UNA COMMUNITY ITALIANA · WOW: FOREVER</span>
         <p className="legend-quote">"Quando cala<br />l’oscurità,<br /><em>ci trovi insieme.</em>"</p>
