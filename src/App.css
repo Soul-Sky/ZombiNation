@@ -40,11 +40,11 @@ main { position: relative; overflow: clip; }
 /* Header and wordmark */
 .site-header { position: fixed; z-index: 30; inset: 0 0 auto; height: 86px; padding-inline: clamp(24px, 6vw, 104px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d6efc01b; background: linear-gradient(180deg, #050806f2, #050806dc); backdrop-filter: blur(14px); }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
-.brand-mark { width: 44px; height: 44px; display: block; overflow: hidden; border: 1px solid #b7f34a82; border-radius: 50%; background: #080b09; box-shadow: 0 0 18px #aaff4a28; }
-.brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-.brand-name { display: flex; flex-direction: column; font: 900 18px/.8 var(--display); letter-spacing: 2px; }
+.brand-mark { width: 64px; height: 64px; display: block; overflow: hidden; border: 0; border-radius: 0; background: transparent; filter: drop-shadow(0 0 12px #aaff4a40); }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.brand-name { display: flex; flex-direction: column; font: 900 24px/.84 var(--display); letter-spacing: 2.4px; }
 .brand-name b { color: var(--green); }
-.brand-name i { margin-top: 5px; color: var(--bone); font-size: 13px; font-style: normal; letter-spacing: 4.1px; background: linear-gradient(90deg, #45a65c 0 34%, #eceee5 34% 68%, #d54b3e 68%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-name i { margin-top: 6px; color: var(--bone); font-size: 16px; font-style: normal; letter-spacing: 5px; background: linear-gradient(90deg, #45a65c 0 34%, #eceee5 34% 68%, #d54b3e 68%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .site-header nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 47px); }
 .site-header nav a { color: #c3ccbd; font: 700 11px var(--display); letter-spacing: 1.8px; transition: color .2s ease, border-color .2s ease, background .2s ease; }
 .site-header nav a:hover { color: var(--green-light); }
@@ -172,9 +172,9 @@ main { position: relative; overflow: clip; }
 .cta-large { min-width: 280px; }
 .site-footer { padding: 34px clamp(24px, 6vw, 104px) 18px; border-top: 1px solid var(--line); background: #060806; }
 .footer-main { display: flex; align-items: center; gap: 28px; }
-.brand-compact .brand-mark { width: 34px; height: 34px; }
-.brand-compact .brand-name { font-size: 14px; }
-.brand-compact .brand-name i { margin-top: 4px; font-size: 10px; }
+.brand-compact .brand-mark { width: 48px; height: 48px; }
+.brand-compact .brand-name { font-size: 19px; }
+.brand-compact .brand-name i { margin-top: 5px; font-size: 13px; }
 .footer-main > p { margin: 0; color: #8f9b87; font: 700 9px var(--display); letter-spacing: 1.4px; }
 .footer-main nav { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; }
 .footer-main nav a, .back-top { color: #a1ad98; font: 700 9px var(--display); letter-spacing: 1.1px; transition: color .2s ease; }
@@ -209,9 +209,9 @@ main { position: relative; overflow: clip; }
   html { scroll-padding-top: 68px; }
   .site-header { height: 68px; padding-inline: 20px; background: #080b09ed; }
   .brand { gap: 8px; }
-  .brand-mark { width: 36px; height: 36px; }
-  .brand-name { font-size: 15px; }
-  .brand-name i { margin-top: 4px; font-size: 11px; letter-spacing: 3px; }
+  .brand-mark { width: 54px; height: 54px; }
+  .brand-name { font-size: 20px; letter-spacing: 2px; }
+  .brand-name i { margin-top: 5px; font-size: 14px; letter-spacing: 3.5px; }
   .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid #b7f34a58; background: #0d120e; cursor: pointer; }
   .menu-toggle span { width: 17px; height: 1px; background: var(--green); transition: transform .2s ease; }
   .menu-toggle.is-open span:first-child { transform: translateY(3.5px) rotate(45deg); }
