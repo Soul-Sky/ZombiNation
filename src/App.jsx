@@ -6,6 +6,7 @@ import SiteHeader from './components/SiteHeader.jsx';
 import Hero from './components/Hero.jsx';
 import { Legend, Guild, LootDkp, WhyJoin, Closing } from './components/CommunitySections.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
+import AudioControl from './components/AudioControl.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,6 +61,7 @@ export default function App() {
       <WhyJoin />
       <Closing />
       <SiteFooter />
+      <AudioControl />
     </main>
   );
 }
