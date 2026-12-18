@@ -107,44 +107,48 @@ main { position: relative; overflow: clip; }
 .section-label { display: flex; align-items: center; gap: 11px; color: #b0bba7; font: 700 10px var(--display); letter-spacing: 2px; }
 .section-label > span { color: var(--green); }
 .section-label > i { width: 26px; height: 1px; background: var(--green); }
-.legend-copy h2, .guild-heading h2, .loot-heading h2, .reasons-heading h2 { margin: 22px 0; color: var(--bone); font: 900 clamp(46px, 5.2vw, 72px)/.9 var(--display); letter-spacing: -.7px; }
-.legend-copy h2 span, .guild-heading h2 span, .loot-heading h2 span { color: var(--green); }
-.legend-copy p, .loot-heading > p { max-width: 500px; color: var(--muted); font-size: 12px; line-height: 2; }
+.legend-copy h2, .reasons-heading h2 { margin: 22px 0; color: var(--bone); font: 900 clamp(46px, 5.2vw, 72px)/.9 var(--display); letter-spacing: -.7px; }
+.legend-copy h2 span { color: var(--green); }
+.legend-copy p { max-width: 500px; color: var(--muted); font-size: 12px; line-height: 2; }
 .under-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 19px; color: var(--green); font: 700 10px var(--display); letter-spacing: 1.7px; }
 .under-link span { font-size: 17px; transition: transform .2s ease; }
 .under-link:hover span { transform: translate(3px, 3px); }
 
-/* Guild — editorial activity index, no invented timetable or requirements. */
-.guild { position: relative; padding-block: 128px 138px; overflow: hidden; border-block: 1px solid #b7f34a18; background: radial-gradient(ellipse at 76% 18%, #24361a5c, transparent 45%), linear-gradient(145deg, #0d120e, #080b09 72%); }
-.guild::after { content: 'ZN'; position: absolute; top: 2%; right: -3%; color: #d3ff7206; font: 900 clamp(260px, 40vw, 560px)/.8 var(--display); letter-spacing: -.08em; pointer-events: none; }
-.guild-heading { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 67px; }
-.guild-heading h2 { margin-bottom: 0; }
-.guild-heading > p { max-width: 340px; margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.9; }
-.guild-activity { position: relative; z-index: 1; display: grid; grid-template-columns: .55fr 1.45fr; gap: 38px; padding-block: 24px 20px; border-top: 1px solid var(--line); }
-.guild-activity-label { color: var(--green); font: 700 9px var(--display); letter-spacing: 2px; }
-.guild-activity-list { display: grid; grid-template-columns: repeat(3, 1fr); }
-.guild-activity-list > div { min-height: 112px; display: grid; grid-template-columns: 34px 1fr; align-content: start; gap: 9px 10px; padding: 0 20px; border-left: 1px solid var(--line); }
-.guild-activity-list > div:first-child { padding-left: 0; border-left: 0; }
-.guild-activity-list > div > span { grid-row: span 2; color: #75816d; font: 700 10px var(--display); }
-.guild-activity-list strong { color: var(--bone); font: 800 24px/.9 var(--display); }
-.guild-activity-list i { color: var(--muted); font-size: 10px; font-style: normal; line-height: 1.6; }
-.guild-note { grid-column: 2; margin: -4px 0 0; color: #84917e; font-size: 10px; line-height: 1.7; }
+/* Multi-game community hub */
+.games-section { position: relative; padding-block: 124px 132px; overflow: hidden; border-block: 1px solid #b7f34a18; background: radial-gradient(ellipse at 75% 16%, #24361a5c, transparent 44%), linear-gradient(145deg, #0d120e, #080b09 72%); }
+.games-section::after { content: 'ZN'; position: absolute; top: 2%; right: -3%; color: #d3ff7206; font: 900 clamp(260px, 40vw, 560px)/.8 var(--display); letter-spacing: -.08em; pointer-events: none; }
+.games-heading { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 48px; }
+.games-heading h2, .wow-rules-heading h2 { margin: 22px 0 0; color: var(--bone); font: 900 clamp(48px, 5.2vw, 74px)/.9 var(--display); letter-spacing: -.7px; }
+.games-heading h2 span, .wow-rules-heading h2 span { color: var(--green); }
+.games-heading > p { max-width: 380px; margin: 0 0 5px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.game-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.game-card { position: relative; min-height: 335px; display: flex; flex-direction: column; padding: 26px 26px 23px; overflow: hidden; border: 1px solid #c9d8bd25; background: linear-gradient(145deg, #141b13, #0b100c 72%); }
+.game-card::before { content: ''; position: absolute; inset: 0 auto auto 26px; width: 54px; height: 2px; background: var(--green); box-shadow: 0 0 12px #b7f34a94; }
+.game-card-featured { background: radial-gradient(ellipse at 85% 4%, #31491d55, transparent 45%), linear-gradient(145deg, #151d12, #0b100c 72%); }
+.game-card-top { display: flex; min-height: 28px; align-items: center; justify-content: space-between; gap: 12px; color: #aab79c; font: 700 11px var(--display); letter-spacing: 1.5px; }
+.game-card-tag { color: var(--green); font-size: 10px; }
+.game-card-mark { color: #b7f34a99; font: 800 17px var(--display); letter-spacing: 1px; }
+.game-card h3 { margin: 26px 0 14px; color: var(--bone); font: 900 clamp(30px, 3.2vw, 42px)/.88 var(--display); letter-spacing: -.3px; }
+.game-card h3 span { color: var(--green); }
+.game-card p { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.game-card > a { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); color: var(--green); font: 800 12px var(--display); letter-spacing: 1.25px; }
+.game-card > a span { font-size: 17px; transition: transform .2s ease; }
+.game-card > a:hover span { transform: translate(3px, 3px); }
 
-/* Loot/DKP — transparent placeholders until the guild sets real rules. */
-.loot { min-height: 620px; padding-block: 130px; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(50px, 9vw, 128px); }
-.loot-heading h2 { font-size: clamp(48px, 5.5vw, 78px); }
-.loot-heading > p { margin-bottom: 0; }
-.loot-ledger { position: relative; padding: 26px 30px 21px; border: 1px solid #c9d8bd25; background: linear-gradient(145deg, #141b13, #0b100c 66%); box-shadow: 0 27px 60px #0004; }
-.loot-ledger::before { content: ''; position: absolute; top: -1px; left: 30px; width: 64px; height: 2px; background: var(--green); box-shadow: 0 0 12px #b7f34a94; }
-.ledger-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 19px; border-bottom: 1px solid var(--line); color: #a2ad99; font: 700 9px var(--display); letter-spacing: 1.7px; }
-.status-mark { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 8px; }
-.status-mark i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px #b7f34a; }
-.ledger-row { min-height: 113px; display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
-.ledger-number { color: #718067; font: 700 11px var(--display); }
-.ledger-row h3 { margin: 0 0 5px; color: var(--bone); font: 800 25px var(--display); letter-spacing: 1px; }
-.ledger-row p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-.ledger-row > b { color: #a8b397; font: 700 8px var(--display); letter-spacing: 1.4px; }
-.ledger-footnote { margin: 17px 0 0; color: #778371; font-size: 9px; line-height: 1.6; }
+/* World of Warcraft: Forever guild charter */
+.wow-rules-section { padding-block: 126px 138px; background: radial-gradient(ellipse at 14% 12%, #202e1950, transparent 40%), #080b09; }
+.wow-rules-heading { max-width: 920px; margin-bottom: 48px; }
+.wow-rules-heading h2 { margin-bottom: 20px; }
+.wow-rules-heading > p { max-width: 760px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.rules-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.rule-card { min-width: 0; padding: 23px 23px 22px; border: 1px solid #c9d8bd22; background: linear-gradient(145deg, #101710, #0a0e0b 74%); }
+.rule-card-top { display: flex; align-items: center; gap: 10px; color: var(--green); font: 700 12px var(--display); letter-spacing: 1.8px; }
+.rule-card-top i { width: 30px; height: 1px; background: #b7f34a75; }
+.rule-card h3 { margin: 19px 0 10px; color: var(--bone); font: 800 23px/1 var(--display); }
+.rule-card p { margin: 0 0 13px; color: #b3bdab; font-size: 13px; line-height: 1.75; }
+.rule-card ul, .rule-card ol { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.rule-card li::marker { color: var(--green); }
+.rule-card-sanctions { border-color: #b7f34a48; background: linear-gradient(145deg, #172015, #0a0e0b 74%); }
 
 /* Reasons — a typographic list rather than another card grid. */
 .reasons { padding-block: 112px 145px; display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(50px, 9vw, 130px); }
@@ -193,8 +197,10 @@ main { position: relative; overflow: clip; }
   .hero-copy { width: 54%; }
   .hero-art { right: -8%; width: 66vw; }
   .hero-title { font-size: clamp(74px, 9vw, 112px); }
-  .guild-activity { grid-template-columns: .4fr 1.6fr; gap: 24px; }
-  .guild-activity-list > div { padding-inline: 13px; }
+  .games-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-card-featured { grid-column: span 2; }
+  .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reasons-list li { grid-template-columns: 32px minmax(150px, .8fr) 1fr 18px; gap: 10px; }
   .reasons-list h3 { font-size: 20px; }
 }
@@ -250,26 +256,27 @@ main { position: relative; overflow: clip; }
   .legend-quote { margin-top: 82px; font-size: clamp(34px, 10vw, 49px); }
   .legend-side-note { left: 5%; font-size: 7px; }
   .section-label { font-size: 9px; letter-spacing: 1.5px; }
-  .legend-copy h2, .guild-heading h2, .loot-heading h2, .reasons-heading h2 { margin: 18px 0; font-size: clamp(46px, 10.8vw, 68px); }
-  .legend-copy p, .loot-heading > p { font-size: 11px; line-height: 1.9; }
-  .guild { padding-block: 87px 92px; }
-  .guild-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 36px; }
-  .guild-heading > p { max-width: 500px; font-size: 11px; }
-  .guild-activity { grid-template-columns: 1fr; gap: 18px; padding-top: 18px; }
-  .guild-activity-list { grid-template-columns: 1fr; }
-  .guild-activity-list > div, .guild-activity-list > div:first-child { min-height: 78px; grid-template-columns: 34px minmax(100px, .7fr) 1fr; align-items: center; gap: 10px; padding: 0; border: 0; border-bottom: 1px solid var(--line); }
-  .guild-activity-list > div > span { grid-row: auto; }
-  .guild-activity-list strong { font-size: 21px; }
-  .guild-activity-list i { text-align: right; }
-  .guild-note { grid-column: 1; margin-top: 0; font-size: 9px; }
-  .loot { min-height: 0; padding-block: 90px; grid-template-columns: 1fr; gap: 34px; }
-  .loot-heading h2 { font-size: clamp(48px, 11vw, 70px); }
-  .loot-ledger { padding: 21px 18px 18px; }
-  .ledger-top { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .ledger-row { min-height: 104px; grid-template-columns: 26px 1fr; gap: 9px; }
-  .ledger-row > b { grid-column: 2; margin-top: -6px; }
-  .ledger-row h3 { font-size: 23px; }
-  .ledger-row p { font-size: 9px; }
+  .legend-copy h2, .reasons-heading h2 { margin: 18px 0; font-size: clamp(46px, 10.8vw, 68px); }
+  .legend-copy p { font-size: 11px; line-height: 1.9; }
+  .games-section { padding-block: 86px 92px; }
+  .games-heading { margin-bottom: 32px; }
+  .games-heading h2, .wow-rules-heading h2 { margin: 18px 0; font-size: clamp(46px, 10.8vw, 68px); }
+  .games-heading > p { font-size: 13px; }
+  .game-grid { grid-template-columns: 1fr; gap: 11px; }
+  .game-card-featured { grid-column: auto; }
+  .game-card { min-height: 0; padding: 22px 20px 19px; }
+  .game-card h3 { margin: 23px 0 12px; font-size: 36px; }
+  .game-card p { font-size: 13px; }
+  .game-card-tag { font-size: 9px; }
+  .game-card > a { font-size: 11px; }
+  .wow-rules-section { padding-block: 88px 96px; }
+  .wow-rules-heading { margin-bottom: 32px; }
+  .wow-rules-heading > p { font-size: 13px; }
+  .rules-grid { grid-template-columns: 1fr; gap: 10px; }
+  .rule-card { padding: 20px 18px; }
+  .rule-card h3 { font-size: 22px; }
+  .rule-card p { font-size: 13px; }
+  .rule-card ul, .rule-card ol { font-size: 12px; }
   .reasons { padding-block: 76px 95px; grid-template-columns: 1fr; gap: 28px; }
   .reasons-heading h2 { font-size: clamp(48px, 11vw, 70px); }
   .reasons-heading > p { font-size: 11px; }
@@ -300,7 +307,6 @@ main { position: relative; overflow: clip; }
   .hero-title { font-size: 64px; }
   .hero-art { right: -15vw; width: 112vw; height: 38%; }
   .hero-lede { font-size: 10px; }
-  .guild-activity-list > div { grid-template-columns: 27px minmax(87px, .7fr) 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -312,16 +318,12 @@ main { position: relative; overflow: clip; }
   .site-header nav a { font-size: 13px; }
   .hero-coordinate, .hero-scroll { font-size: 10px; }
   .hero-kicker { font-size: 11px; }
-  .hero-lede, .legend-copy p, .loot-heading > p, .guild-heading > p, .reasons-heading > p, .closing-content > p { font-size: 14px; }
+  .hero-lede, .legend-copy p, .games-heading > p, .wow-rules-heading > p, .reasons-heading > p, .closing-content > p { font-size: 14px; }
   .cta-discover, .under-link { font-size: 12px; }
   .hero-bottom-note { font-size: 10px; }
   .section-label { font-size: 12px; }
-  .legend-side-note, .guild-activity-label, .guild-activity-list > div > span, .ledger-number, .reason-number { font-size: 11px; }
-  .guild-activity-list i, .ledger-row p, .reasons-list p { font-size: 12px; }
-  .guild-note, .ledger-footnote { font-size: 11px; }
-  .ledger-top { font-size: 11px; }
-  .status-mark { font-size: 10px; }
-  .ledger-row > b { font-size: 10px; }
+  .legend-side-note, .reason-number { font-size: 11px; }
+  .reasons-list p { font-size: 12px; }
   .footer-main > p { font-size: 11px; }
   .footer-main nav a, .back-top { font-size: 11px; }
   .footer-legal { font-size: 10px; }
@@ -330,17 +332,13 @@ main { position: relative; overflow: clip; }
 @media (max-width: 760px) {
   .site-header nav a { font-size: 13px; }
   .hero-kicker { font-size: 10px; }
-  .hero-lede, .legend-copy p, .loot-heading > p, .guild-heading > p, .reasons-heading > p, .closing-content > p { font-size: 13px; }
+  .hero-lede, .legend-copy p, .games-heading > p, .wow-rules-heading > p, .reasons-heading > p, .closing-content > p { font-size: 13px; }
   .hero-bottom-note { font-size: 10px; }
   .hero-scroll { font-size: 9px; }
   .cta-discover, .under-link { font-size: 12px; }
   .section-label { font-size: 11px; }
-  .legend-side-note, .guild-activity-label, .guild-activity-list > div > span, .ledger-number, .reason-number { font-size: 10px; }
-  .guild-activity-list i, .ledger-row p, .reasons-list p { font-size: 12px; }
-  .guild-note, .ledger-footnote { font-size: 11px; }
-  .ledger-top { font-size: 11px; }
-  .status-mark { font-size: 10px; }
-  .ledger-row > b { font-size: 10px; }
+  .legend-side-note, .reason-number { font-size: 10px; }
+  .reasons-list p { font-size: 12px; }
   .footer-main > p { font-size: 10px; }
   .footer-main nav a, .back-top { font-size: 10px; }
   .footer-legal { font-size: 9px; }

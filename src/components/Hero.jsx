@@ -30,16 +30,16 @@ export default function Hero() {
       </div>
       <div className="hero-content">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="live-dot" /> COMMUNITY ITALIANA <i>·</i> WORLD OF WARCRAFT: FOREVER</div>
+          <div className="hero-kicker"><span className="live-dot" /> COMMUNITY GAMING ITALIANA <i>·</i> MOLTI MONDI</div>
           <h1 className="hero-title" id="hero-title">IL BUIO<br /><span>HA UN</span><br /><em>NOME.</em></h1>
-          <p className="hero-lede">Non siamo eroi. Non siamo santi. Siamo quelli che restano quando cala l’oscurità. Una community italiana nata per condividere avventure, costruire legami e vivere insieme il mondo di Azeroth.</p>
+          <p className="hero-lede">Non siamo eroi. Non siamo santi. Siamo una community italiana che si ritrova su WoW: Forever, Aion 2 e tanti altri giochi. Si entra per giocare, si resta per le persone con cui condividere le avventure.</p>
           <div className="hero-cta-row">
             <a className="cta-primary" href={discordInvite} target="_blank" rel="noreferrer">
               <span>ENTRA NELLA NATION</span><Arrow />
             </a>
-            <a className="cta-discover" href="#lore"><span className="play-mark" aria-hidden="true">↓</span> SCOPRI IL NOSTRO MONDO</a>
+            <a className="cta-discover" href="#games"><span className="play-mark" aria-hidden="true">↓</span> SCOPRI I NOSTRI GIOCHI</a>
           </div>
-          <div className="hero-bottom-note"><span>EUROPA · ITALIA</span><i /> UNA COMMUNITY, MOLTE STORIE.</div>
+          <div className="hero-bottom-note"><span>EUROPA · ITALIA</span><i /> UNA COMMUNITY, MOLTI GIOCHI.</div>
         </div>
       </div>
       <div className="hero-index" aria-hidden="true"><span>01</span><i /> IL RISVEGLIO</div>

@@ -4,9 +4,9 @@ import Brand from './Brand.jsx';
 const discordInvite = 'https://discord.gg/26kWMDbDf';
 
 const links = [
-  ['LA LEGGENDA', '#lore'],
-  ['LA GILDA', '#guild'],
-  ['LOOT E DKP', '#loot-dkp'],
+  ['LA COMMUNITY', '#lore'],
+  ['I GIOCHI', '#games'],
+  ['REGOLE WOW', '#wow-rules'],
 ];
 
 export default function SiteHeader() {

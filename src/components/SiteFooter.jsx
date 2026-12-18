@@ -7,11 +7,11 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main">
         <Brand compact />
-        <p>COMMUNITY ITALIANA · WORLD OF WARCRAFT: FOREVER</p>
+        <p>COMMUNITY GAMING ITALIANA · MOLTI MONDI</p>
         <nav aria-label="Navigazione footer">
-          <a href="#lore">LA LEGGENDA</a>
-          <a href="#guild">LA GILDA</a>
-          <a href="#loot-dkp">LOOT E DKP</a>
+          <a href="#lore">LA COMMUNITY</a>
+          <a href="#games">I GIOCHI</a>
+          <a href="#wow-rules">REGOLE WOW</a>
           <a href={discordInvite} target="_blank" rel="noreferrer">DISCORD ↗</a>
         </nav>
         <a className="back-top" href="#top">TORNA SU ↑</a>

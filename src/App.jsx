@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import SiteHeader from './components/SiteHeader.jsx';
 import Hero from './components/Hero.jsx';
-import { Legend, Guild, LootDkp, WhyJoin, Closing } from './components/CommunitySections.jsx';
+import { Legend, GameHub, WowRules, WhyJoin, Closing } from './components/CommunitySections.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import AudioControl from './components/AudioControl.jsx';
 
@@ -56,8 +56,8 @@ export default function App() {
       <SiteHeader />
       <Hero />
       <Legend />
-      <Guild />
-      <LootDkp />
+      <GameHub />
+      <WowRules />
       <WhyJoin />
       <Closing />
       <SiteFooter />

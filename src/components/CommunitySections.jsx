@@ -10,58 +10,124 @@ export function Legend() {
       <div className="legend-composition" data-reveal>
         <div className="legend-mark"><img src="/images/zombi-skull-emblem.jpg" alt="" width="1024" height="1024" loading="lazy" /></div>
         <span className="legend-orbit orbit-one" /><span className="legend-orbit orbit-two" />
-        <span className="legend-side-note">UNA COMMUNITY ITALIANA · WOW: FOREVER</span>
+        <span className="legend-side-note">COMMUNITY GAMING ITALIANA</span>
         <p className="legend-quote">"Quando cala<br />l’oscurità,<br /><em>ci trovi insieme.</em>"</p>
       </div>
       <div className="legend-copy" data-reveal>
-        <SectionLabel index="01">LA LEGGENDA</SectionLabel>
-        <h2 id="legend-title">UNA STORIA CHE<br />SI SCRIVE <span>INSIEME.</span></h2>
-        <p>Zombi Nation è una community italiana dedicata a WoW: Forever, nata per condividere avventure, costruire legami e vivere il gioco in compagnia.</p>
-        <p>Non c’è una lore ufficiale da imparare: l’identità della Nation prende forma dalle persone che la compongono e dalle esperienze che scelgono di condividere.</p>
-        <a className="under-link" href="#guild">SCOPRI LA COMMUNITY <span aria-hidden="true">↘</span></a>
+        <SectionLabel index="01">CHI SIAMO</SectionLabel>
+        <h2 id="legend-title">UNA COMMUNITY.<br /><span>MOLTI MONDI.</span></h2>
+        <p>Zombi Nation è una community italiana per chi ama giocare insieme. Ci incontriamo su World of Warcraft: Forever, Aion 2 e tanti altri titoli.</p>
+        <p>Ogni gioco ha il suo spazio e le sue attività; il rispetto, la collaborazione e il piacere di condividere restano gli stessi.</p>
+        <a className="under-link" href="#games">ESPLORA I GIOCHI <span aria-hidden="true">↘</span></a>
       </div>
     </section>
   );
 }
 
-export function Guild() {
+export function GameHub() {
   return (
-    <section className="guild" id="guild" aria-labelledby="guild-title">
+    <section className="games-section" id="games" aria-labelledby="games-title">
       <div className="section-shell">
-        <div className="guild-heading" data-reveal>
+        <div className="games-heading" data-reveal>
           <div>
-            <SectionLabel index="02">LA GILDA</SectionLabel>
-            <h2 id="guild-title">IL MONDO SI AFFRONTA<br /><span>MEGLIO INSIEME.</span></h2>
+            <SectionLabel index="02">I GIOCHI DELLA NATION</SectionLabel>
+            <h2 id="games-title">TANTI MONDI.<br /><span>UNA SOLA COMMUNITY.</span></h2>
           </div>
-          <p>Un punto d’incontro per giocare, imparare e organizzare le prossime avventure. I dettagli pratici saranno aggiornati quando definiti dalla gilda.</p>
+          <p>Entra nel mondo che preferisci, trova compagni di gioco e organizza le tue prossime avventure con la Nation.</p>
         </div>
-        <div className="guild-activity" data-reveal>
-          <span className="guild-activity-label">AMBITI DI GIOCO</span>
-          <div className="guild-activity-list">
-            <div><span>01</span><strong>PvE</strong><i>Dungeon · Raid</i></div>
-            <div><span>02</span><strong>PvP</strong><i>Attività di gruppo</i></div>
-            <div><span>03</span><strong>Community</strong><i>Collaborazione · Condivisione</i></div>
-          </div>
-          <p className="guild-note">Calendario, requisiti e regole non sono ancora pubblicati. Qui troverai le informazioni verificate dalla gilda.</p>
+        <div className="game-grid">
+          <article className="game-card game-card-featured" data-reveal>
+            <div className="game-card-top"><span>01 · MMORPG</span><span className="game-card-tag">REGOLAMENTO DISPONIBILE</span></div>
+            <h3>WORLD OF<br /><span>WARCRAFT: FOREVER</span></h3>
+            <p>Gilda MID-CORE: PvE, PvP, raid, boss, siege ed eventi. Una squadra che cresce con impegno e collaborazione.</p>
+            <a href="#wow-rules">LEGGI IL REGOLAMENTO <span aria-hidden="true">↘</span></a>
+          </article>
+          <article className="game-card" data-reveal>
+            <div className="game-card-top"><span>02 · MMORPG</span><span className="game-card-mark">AION</span></div>
+            <h3>AION <span>2</span></h3>
+            <p>Un altro mondo da vivere insieme. Gruppi e attività si coordinano nei canali Discord della Nation.</p>
+            <a href="https://discord.gg/26kWMDbDf" target="_blank" rel="noreferrer">TROVA I COMPAGNI <span aria-hidden="true">↗</span></a>
+          </article>
+          <article className="game-card" data-reveal>
+            <div className="game-card-top"><span>03 · MULTIGAME</span><span className="game-card-mark">∞</span></div>
+            <h3>ALTRI<br /><span>GIOCHI</span></h3>
+            <p>La community va oltre un singolo titolo: condividi nuove avventure e trova altri giocatori con i tuoi stessi interessi.</p>
+            <a href="https://discord.gg/26kWMDbDf" target="_blank" rel="noreferrer">PARTECIPA SU DISCORD <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
     </section>
   );
 }
 
-export function LootDkp() {
+const wowRules = [
+  {
+    number: '01', title: 'Filosofia MID-CORE',
+    text: 'Cerchiamo giocatori attivi, collaborativi e interessati a crescere insieme. Il gioco non è un obbligo: chiediamo serietà, partecipazione e rispetto degli impegni presi.',
+    points: ['Migliorare e far crescere la gilda insieme.', 'Partecipare ai contenuti PvE e PvP, agli eventi e alle attività di alleanza.', 'Valorizzare impegno, attività e disponibilità.'],
+  },
+  {
+    number: '02', title: 'Rispetto e collaborazione',
+    text: 'Ogni membro contribuisce a un ambiente accogliente e corretto, in gilda, in alleanza e su Discord.',
+    points: ['Niente insulti, provocazioni o comportamenti tossici.', 'Evita polemiche inutili e rispetta le decisioni dello Staff e dei responsabili evento.', 'Aiuta i nuovi arrivati e condividi informazioni, strategie e risorse.'],
+  },
+  {
+    number: '03', title: 'Presenza e comunicazione',
+    text: 'È gradita una presenza regolare, compatibilmente con gli impegni personali. Non è richiesta la presenza quotidiana.',
+    points: ['Partecipa, quando puoi, agli eventi organizzati.', 'Avvisa lo Staff se prevedi un’assenza prolungata.', 'La mancata partecipazione senza comunicazioni può portare lo Staff a valutare un eventuale allontanamento.'],
+  },
+  {
+    number: '04', title: 'Raid, boss ed eventi PvE',
+    text: 'Gli eventi di gruppo richiedono preparazione, ascolto e attenzione alle indicazioni di chi li organizza.',
+    points: ['Rispetta gli orari e presentati con equipaggiamento adeguato.', 'Segui strategie e indicazioni dei responsabili.', 'Privilegia collaborazione e risultato collettivo rispetto alle iniziative individuali.'],
+  },
+  {
+    number: '05', title: 'PvP, siege e alleanze',
+    text: 'La partecipazione alle attività PvP e agli eventi di alleanza è fortemente incoraggiata.',
+    points: ['Segui le direttive dei Raid Leader durante le azioni coordinate.', 'Rispetta alleanze e accordi stabiliti.', 'Evita iniziative autonome che compromettano la strategia comune.'],
+  },
+  {
+    number: '06', title: 'Loot trasparente',
+    text: 'Le assegnazioni considerano utilità per il personaggio e per la gilda, attività e partecipazione.',
+    points: ['Si cerca una rotazione equa, evitando che i drop vadano sempre alle stesse persone.', 'Non trasformare l’assegnazione degli oggetti in litigi: la decisione finale spetta ai responsabili del loot.', 'Il regolamento non stabilisce un sistema DKP né formule o punteggi: non viene presentato come attivo.'],
+  },
+  {
+    number: '07', title: 'Discord e coordinamento',
+    text: 'Discord è il punto di riferimento per organizzare le attività e ricevere le comunicazioni della gilda.',
+    points: ['Leggi annunci e comunicazioni ufficiali.', 'Durante raid, siege ed eventi organizzati, renditi disponibile al vocale.', 'Mantieni un comportamento corretto nei canali e collabora con lo Staff.'],
+  },
+  {
+    number: '08', title: 'Ruoli e responsabilità',
+    text: 'La gestione è condivisa secondo ruoli e responsabilità chiari.',
+    points: ['Guild Leader: gestione generale e decisioni strategiche.', 'Officer: supporto alla gestione e applicazione del regolamento.', 'Raid Leader: organizzazione e direzione degli eventi.', 'Membri: partecipazione, collaborazione e rispetto delle regole.'],
+  },
+];
+
+export function WowRules() {
   return (
-    <section className="loot section-shell" id="loot-dkp" aria-labelledby="loot-title">
-      <div className="loot-heading" data-reveal>
-        <SectionLabel index="03">ORGANIZZAZIONE DEL BOTTINO</SectionLabel>
-        <h2 id="loot-title">IL VALORE È<br /><span>NEL GIOCO DI SQUADRA.</span></h2>
-        <p>Loot e DKP avranno uno spazio chiaro e consultabile. Il sistema è ancora da definire con la gilda: regole, punteggi e criteri di assegnazione verranno pubblicati solo dopo la decisione condivisa.</p>
-      </div>
-      <div className="loot-ledger" data-reveal>
-        <div className="ledger-top"><span>STATO DEL SISTEMA</span><span className="status-mark"><i /> IN DEFINIZIONE</span></div>
-        <div className="ledger-row"><span className="ledger-number">01</span><div><h3>LOOT</h3><p>Modalità di distribuzione da concordare.</p></div><b>DA DEFINIRE</b></div>
-        <div className="ledger-row"><span className="ledger-number">02</span><div><h3>DKP</h3><p>Regole e criteri non ancora pubblicati.</p></div><b>DA DEFINIRE</b></div>
-        <p className="ledger-footnote">Nessun punteggio, formula o requisito è attivo in questa fase.</p>
+    <section className="wow-rules-section" id="wow-rules" aria-labelledby="wow-rules-title">
+      <div className="section-shell">
+        <div className="wow-rules-heading" data-reveal>
+          <SectionLabel index="03">WORLD OF WARCRAFT: FOREVER · REGOLAMENTO</SectionLabel>
+          <h2 id="wow-rules-title">SI CRESCE INSIEME.<br /><span>SI COMBATTE INSIEME.</span></h2>
+          <p>Una gilda MID-CORE: niente obbligo di presenza quotidiana, ma rispetto degli impegni, spirito di squadra e comunicazione. Queste regole riuniscono i principi condivisi per le attività di WoW.</p>
+        </div>
+        <div className="rules-grid">
+          {wowRules.map((rule) => (
+            <article className="rule-card" key={rule.number} data-reveal>
+              <div className="rule-card-top"><span>{rule.number}</span><i aria-hidden="true" /></div>
+              <h3>{rule.title}</h3>
+              <p>{rule.text}</p>
+              <ul>{rule.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            </article>
+          ))}
+          <article className="rule-card rule-card-sanctions" data-reveal>
+            <div className="rule-card-top"><span>09</span><i aria-hidden="true" /></div>
+            <h3>Provvedimenti disciplinari</h3>
+            <p>Le misure vengono valutate dallo Staff in base alla gravità e alla situazione, con l’obiettivo di tutelare la gilda e i suoi membri.</p>
+            <ol><li>Richiamo verbale.</li><li>Avvertimento ufficiale.</li><li>Sospensione temporanea dalle attività.</li><li>Espulsione nei casi gravi o di comportamenti ripetuti.</li></ol>
+          </article>
+        </div>
       </div>
     </section>
   );
