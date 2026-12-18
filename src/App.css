@@ -292,3 +292,42 @@ main { position: relative; overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Small supporting copy is deliberately more legible on both desktop and mobile. */
+@media (min-width: 761px) {
+  .site-header nav a { font-size: 13px; }
+  .hero-coordinate, .hero-scroll { font-size: 10px; }
+  .hero-kicker { font-size: 11px; }
+  .hero-lede, .legend-copy p, .loot-heading > p, .guild-heading > p, .reasons-heading > p, .closing-content > p { font-size: 14px; }
+  .cta-discover, .under-link { font-size: 12px; }
+  .hero-bottom-note { font-size: 10px; }
+  .section-label { font-size: 12px; }
+  .legend-side-note, .guild-activity-label, .guild-activity-list > div > span, .ledger-number, .reason-number { font-size: 11px; }
+  .guild-activity-list i, .ledger-row p, .reasons-list p { font-size: 12px; }
+  .guild-note, .ledger-footnote { font-size: 11px; }
+  .ledger-top { font-size: 11px; }
+  .status-mark { font-size: 10px; }
+  .ledger-row > b { font-size: 10px; }
+  .footer-main > p { font-size: 11px; }
+  .footer-main nav a, .back-top { font-size: 11px; }
+  .footer-legal { font-size: 10px; }
+}
+
+@media (max-width: 760px) {
+  .site-header nav a { font-size: 13px; }
+  .hero-kicker { font-size: 10px; }
+  .hero-lede, .legend-copy p, .loot-heading > p, .guild-heading > p, .reasons-heading > p, .closing-content > p { font-size: 13px; }
+  .hero-bottom-note { font-size: 10px; }
+  .hero-scroll { font-size: 9px; }
+  .cta-discover, .under-link { font-size: 12px; }
+  .section-label { font-size: 11px; }
+  .legend-side-note, .guild-activity-label, .guild-activity-list > div > span, .ledger-number, .reason-number { font-size: 10px; }
+  .guild-activity-list i, .ledger-row p, .reasons-list p { font-size: 12px; }
+  .guild-note, .ledger-footnote { font-size: 11px; }
+  .ledger-top { font-size: 11px; }
+  .status-mark { font-size: 10px; }
+  .ledger-row > b { font-size: 10px; }
+  .footer-main > p { font-size: 10px; }
+  .footer-main nav a, .back-top { font-size: 10px; }
+  .footer-legal { font-size: 9px; }
+}
