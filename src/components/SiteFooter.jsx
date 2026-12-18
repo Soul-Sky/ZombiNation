@@ -19,6 +19,12 @@ export default function SiteFooter() {
       <div className="footer-legal">
         <span>© {new Date().getFullYear()} ZOMBI NATION · COMMUNITY FAN-MADE.</span>
         <span>WORLD OF WARCRAFT È UN MARCHIO DI BLIZZARD ENTERTAINMENT.</span>
+        <nav className="footer-policy-links" aria-label="Informazioni legali">
+          <a href="/legal.html#privacy">PRIVACY</a>
+          <a href="/legal.html#cookies">COOKIE</a>
+          <a href="/legal.html#terms">TERMINI</a>
+        </nav>
+        <span className="footer-credit">DEVELOPED BY <b>SOULSKYN</b></span>
       </div>
     </footer>
   );
