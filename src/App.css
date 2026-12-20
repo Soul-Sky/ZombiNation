@@ -51,6 +51,9 @@ main { position: relative; overflow: clip; }
 .site-header nav a:hover { color: var(--green-light); }
 .site-header nav .nav-join { display: inline-flex; min-height: 44px; align-items: center; gap: 18px; padding: 0 15px; border: 1px solid #b7f34a70; color: var(--green); }
 .nav-join span { font-size: 17px; }
+.site-header nav .facebook-link { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid #b7f34a45; color: var(--green-light); }
+.facebook-link svg, .footer-facebook svg { width: 17px; height: 17px; fill: currentColor; }
+.site-header nav .facebook-link:hover { border-color: var(--green); color: var(--green); }
 .menu-toggle { display: none; }
 
 /* Cinematic hero. The character art is a single, static image. */
@@ -188,6 +191,8 @@ main { position: relative; overflow: clip; }
 .footer-main nav { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; }
 .footer-main nav a, .back-top { color: #a1ad98; font: 700 9px var(--display); letter-spacing: 1.1px; transition: color .2s ease; }
 .footer-main nav a:hover, .back-top:hover { color: var(--green); }
+.footer-main nav .footer-facebook { display: inline-flex; align-items: center; gap: 5px; }
+.footer-facebook svg { width: 14px; height: 14px; }
 .back-top { color: var(--green); white-space: nowrap; }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 27px; padding-top: 15px; border-top: 1px solid #c5d3b31a; color: #687365; font: 500 8px var(--display); letter-spacing: .8px; }
 
