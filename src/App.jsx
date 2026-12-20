@@ -7,10 +7,12 @@ import Hero from './components/Hero.jsx';
 import { Legend, GameHub, WowRules, WhyJoin, Closing } from './components/CommunitySections.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import AudioControl from './components/AudioControl.jsx';
+import AdminPage from './components/AdminPage.jsx';
+import { SiteContentProvider } from './content/siteContent.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function App() {
+function HomePage() {
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -64,4 +66,9 @@ export default function App() {
       <AudioControl />
     </main>
   );
+}
+
+export default function App() {
+  if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <AdminPage />;
+  return <SiteContentProvider><HomePage /></SiteContentProvider>;
 }

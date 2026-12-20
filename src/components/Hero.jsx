@@ -1,4 +1,5 @@
 import ParticleField from './ParticleField.jsx';
+import { useSiteContent } from '../content/siteContent.js';
 
 const discordInvite = 'https://discord.gg/26kWMDbDf';
 
@@ -7,6 +8,9 @@ function Arrow() {
 }
 
 export default function Hero() {
+  const { content } = useSiteContent();
+  const text = content.text;
+  const heroWords = text['hero.title'].trim().split(/\s+/);
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-atmosphere" aria-hidden="true">
@@ -30,14 +34,14 @@ export default function Hero() {
       </div>
       <div className="hero-content">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="live-dot" /> COMMUNITY GAMING ITALIANA <i>·</i> MOLTI MONDI</div>
-          <h1 className="hero-title" id="hero-title">IL BUIO<br /><span>HA UN</span><br /><em>NOME.</em></h1>
-          <p className="hero-lede">Non siamo eroi. Non siamo santi. Siamo una community italiana che si ritrova su WoW: Forever, Aion 2 e tanti altri giochi. Si entra per giocare, si resta per le persone con cui condividere le avventure.</p>
+          <div className="hero-kicker"><span className="live-dot" /> {text['hero.kicker']}</div>
+          <h1 className="hero-title" id="hero-title">{heroWords.slice(0, -1).join(' ')}<br /><em>{heroWords.at(-1)}</em></h1>
+          <p className="hero-lede">{text['hero.description']}</p>
           <div className="hero-cta-row">
             <a className="cta-primary" href={discordInvite} target="_blank" rel="noreferrer">
-              <span>ENTRA NELLA NATION</span><Arrow />
+              <span>{text['hero.join']}</span><Arrow />
             </a>
-            <a className="cta-discover" href="#games"><span className="play-mark" aria-hidden="true">↓</span> SCOPRI I NOSTRI GIOCHI</a>
+            <a className="cta-discover" href="#games"><span className="play-mark" aria-hidden="true">↓</span> {text['hero.discover']}</a>
           </div>
           <div className="hero-bottom-note"><span>EUROPA · ITALIA</span><i /> UNA COMMUNITY, MOLTI GIOCHI.</div>
         </div>
