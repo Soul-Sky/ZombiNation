@@ -56,8 +56,8 @@ main { position: relative; overflow: clip; }
 /* Cinematic hero. The character art is a single, static image. */
 .hero { position: relative; z-index: 0; min-height: 760px; height: min(980px, 100svh); isolation: isolate; overflow: hidden; background: #080b09; }
 .hero-atmosphere { position: absolute; z-index: -2; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 74% 40%, #283b1c 0, #10190f 22%, #080b09 63%); }
-.hero-castle { position: absolute; inset: 0 0 0 auto; width: min(58vw, 980px); overflow: hidden; opacity: .46; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 33%, #000 100%), linear-gradient(0deg, transparent 0, #000 22%, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 33%, #000 100%), linear-gradient(0deg, transparent 0, #000 22%, #000 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.hero-castle img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% center; filter: saturate(.72) brightness(.77) contrast(1.05); }
+.hero-castle { position: absolute; inset: 0; width: 100%; overflow: hidden; opacity: .72; }
+.hero-castle img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: saturate(.78) brightness(.68) contrast(1.08); }
 .hero-vignette { position: absolute; inset: 0; background: linear-gradient(90deg, #080b09 0, #080b09e8 29%, #080b0990 52%, #080b0912 85%), linear-gradient(0deg, #080b09 0, transparent 21%, transparent 76%, #080b09a8 100%); }
 .hero-haze { position: absolute; width: 62vw; height: 40vw; border-radius: 50%; filter: blur(80px); pointer-events: none; }
 .haze-one { right: 3%; top: 12%; background: radial-gradient(ellipse, #9ad93322, transparent 69%); animation: haze-breathe 14s ease-in-out infinite alternate; }
@@ -233,8 +233,8 @@ main { position: relative; overflow: clip; }
   .site-header nav .nav-join { justify-content: center; margin-top: 13px; border: 1px solid #b7f34a70; }
   .hero { min-height: 920px; height: max(100svh, 920px); max-height: 1020px; }
   .hero-atmosphere { background: radial-gradient(ellipse at 72% 25%, #1b2a16 0, #0a100b 32%, #080b09 69%); }
-  .hero-castle { inset: 68px 0 auto auto; width: 100%; height: 48%; opacity: .4; }
-  .hero-castle img { object-position: 100% center; }
+  .hero-castle { inset: 68px 0 auto; width: 100%; height: 65%; opacity: .58; }
+  .hero-castle img { object-position: 57% center; }
   .hero-vignette { background: linear-gradient(0deg, #080b09 3%, #080b09e3 37%, #080b0950 70%, #080b0970 100%); }
   .hero-art { inset: 64px -10vw auto auto; width: min(105vw, 540px); height: 38%; opacity: .9; }
   .hero-figure { object-position: right top; }

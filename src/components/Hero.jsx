@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-atmosphere" aria-hidden="true">
-        <div className="hero-castle"><img src="/images/zombie-reach-scene.jpg" alt="" /></div>
+        <div className="hero-castle"><img src="/images/gothic-cemetery-moon.png" alt="" /></div>
         <div className="hero-haze haze-one" /><div className="hero-haze haze-two" />
         <div className="hero-vignette" />
       </div>
