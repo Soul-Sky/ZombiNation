@@ -8,12 +8,16 @@ import { Legend, GameHub, WowRules, WhyJoin, Closing } from './components/Commun
 import SiteFooter from './components/SiteFooter.jsx';
 import AudioControl from './components/AudioControl.jsx';
 import AdminPage from './components/AdminPage.jsx';
+import NewsPage from './components/NewsPage.jsx';
+import NewsSection from './components/NewsSection.jsx';
 import { SiteContentProvider } from './content/siteContent.js';
+import { useSiteContent } from './content/siteContent.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function HomePage() {
   const rootRef = useRef(null);
+  const { content } = useSiteContent();
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,6 +63,7 @@ function HomePage() {
       <Hero />
       <Legend />
       <GameHub />
+      {(content.news || []).some((item) => item.enabled !== false) && <NewsSection />}
       <WowRules />
       <WhyJoin />
       <Closing />
@@ -70,5 +75,6 @@ function HomePage() {
 
 export default function App() {
   if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <AdminPage />;
+  if (window.location.pathname === '/news' || window.location.pathname === '/news/') return <SiteContentProvider><NewsPage /></SiteContentProvider>;
   return <SiteContentProvider><HomePage /></SiteContentProvider>;
 }

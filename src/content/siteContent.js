@@ -43,6 +43,7 @@ export const defaultSiteContent = {
     { number: '08', title: 'Ruoli e responsabilità', text: 'La gestione è condivisa secondo ruoli e responsabilità chiari.', points: ['Guild Leader: gestione generale e decisioni strategiche.', 'Officer: supporto alla gestione e applicazione del regolamento.', 'Raid Leader: organizzazione e direzione degli eventi.', 'Membri: partecipazione, collaborazione e rispetto delle regole.'] },
     { number: '09', title: 'Provvedimenti disciplinari', text: 'Le misure vengono valutate dallo Staff in base alla gravità e alla situazione, con l’obiettivo di tutelare la gilda e i suoi membri.', points: ['Richiamo verbale.', 'Avvertimento ufficiale.', 'Sospensione temporanea dalle attività.', 'Espulsione nei casi gravi o di comportamenti ripetuti.'] },
   ],
+  news: [],
   extraSections: [],
 };
 

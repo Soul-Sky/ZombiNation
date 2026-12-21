@@ -209,6 +209,7 @@ main { position: relative; overflow: clip; }
   .hero-title { font-size: clamp(74px, 9vw, 112px); }
   .games-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game-card-featured { grid-column: span 2; }
   .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reasons-list li { grid-template-columns: 32px minmax(150px, .8fr) 1fr 18px; gap: 10px; }
@@ -273,6 +274,14 @@ main { position: relative; overflow: clip; }
   .games-heading h2, .wow-rules-heading h2 { margin: 18px 0; font-size: clamp(46px, 10.8vw, 68px); }
   .games-heading > p { font-size: 13px; }
   .game-grid { grid-template-columns: 1fr; gap: 11px; }
+  .news-section { padding: 76px 0 84px; }
+  .news-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+  .news-heading > p { font-size: 12px; }
+  .news-grid { grid-template-columns: 1fr; gap: 10px; }
+  .news-card { min-height: 0; padding: 20px; }
+  .news-card h2 { margin-top: 25px; }
+  .news-standalone { min-height: calc(100svh - 170px); padding-top: 110px; }
+  .news-standalone .news-heading h1 { font-size: clamp(52px, 13vw, 78px); }
   .game-card-featured { grid-column: auto; }
   .game-card { min-height: 0; padding: 22px 20px 19px; }
   .game-card h3 { margin: 23px 0 12px; font-size: 36px; }
@@ -347,6 +356,27 @@ main { position: relative; overflow: clip; }
 .extra-content-card h3 { margin: 20px 0 10px; color: var(--bone); font: 400 30px var(--headline); }
 .extra-content-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .extra-content-grid:not(.extra-content-in-games) { width: var(--shell); margin: 14px auto 72px; }
+.news-section { padding: 92px 0 104px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 86% 20%, #26391b27, transparent 48%), #090d09; }
+.news-shell { width: var(--shell); margin-inline: auto; }
+.news-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+.news-kicker { color: var(--green); font: 700 11px var(--display); letter-spacing: 1.8px; }
+.news-heading h1, .news-heading h2 { margin: 14px 0 0; color: var(--bone); font: 400 clamp(50px, 7vw, 88px)/.95 var(--headline); }
+.news-heading h1 em, .news-heading h2 em { color: var(--green); font-style: normal; }
+.news-heading > p { max-width: 350px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.news-card { min-height: 265px; padding: 24px; border: 1px solid var(--line); background: linear-gradient(145deg, #121812, #090d09 72%); }
+.news-card-active { border-color: #b7f34a72; background: radial-gradient(ellipse at 84% 3%, #334d1b40, transparent 48%), linear-gradient(145deg, #141d12, #090d09 72%); }
+.news-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.news-date { color: var(--green); font: 700 11px var(--display); letter-spacing: 1.2px; }
+.news-status { padding: 5px 8px; border: 1px solid #b7f34a4c; color: #b9c9ae; font: 700 9px var(--display); letter-spacing: 1px; white-space: nowrap; }
+.news-card h2 { margin: 32px 0 13px; color: var(--bone); font: 400 clamp(26px, 3vw, 36px)/1.08 var(--headline); }
+.news-summary { margin: 0; color: #c1cabb; font-size: 14px; line-height: 1.8; }
+.news-body { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.85; white-space: pre-line; }
+.news-empty { padding: 28px; border: 1px dashed #b7f34a35; background: #0b100b; }
+.news-empty > span { color: var(--green); font: 700 11px var(--display); letter-spacing: 1.6px; }
+.news-empty p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.news-standalone { min-height: calc(100svh - 190px); padding-top: 145px; }
+.news-page .site-footer { margin-top: 0; }
 .admin-page { min-height: 100vh; padding: 36px max(24px, calc((100% - 1120px) / 2)) 90px; background: radial-gradient(ellipse at 86% 0, #1a2a14 0, transparent 38%), #080b09; color: var(--bone); }
 .admin-back { display: inline-block; color: var(--green); font: 700 12px var(--display); letter-spacing: 1.3px; }
 .admin-eyebrow { display: block; color: var(--green); font: 700 11px var(--display); letter-spacing: 1.7px; }
@@ -382,6 +412,7 @@ main { position: relative; overflow: clip; }
 .admin-rule { display: grid; gap: 14px; margin: 0; padding: 18px 0; border: 0; border-top: 1px solid var(--line); }
 .admin-rule legend { padding: 0 8px 0 0; color: var(--green); font: 700 11px var(--display); letter-spacing: 1px; }
 .admin-game-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-news-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .admin-game-fields > label:nth-child(4), .admin-game-fields > label:nth-child(6) { grid-column: span 2; }
 .admin-page .admin-checkbox { display: flex; align-items: center; gap: 9px; }
 .admin-page .admin-checkbox input { width: 18px; height: 18px; accent-color: var(--green); }
@@ -414,6 +445,7 @@ main { position: relative; overflow: clip; }
   .admin-editor-head .admin-primary { width: 100%; }
   .admin-password { grid-template-columns: 1fr; }
   .admin-game-fields { grid-template-columns: 1fr; }
+  .admin-news-dates { grid-template-columns: 1fr; }
   .admin-game-fields > label:nth-child(4), .admin-game-fields > label:nth-child(6) { grid-column: auto; }
   .admin-password h2 { margin-top: 8px; }
   .site-header nav a { font-size: 13px; }
