@@ -6,6 +6,13 @@ export function SectionLabel({ index, children }) {
   return <div className="section-label"><span>{index}</span><i aria-hidden="true" />{children}</div>;
 }
 
+export function CustomContentCards({ placement }) {
+  const { content } = useSiteContent();
+  const cards = (content.extraSections || []).filter((item) => (item.placement || 'games') === placement);
+  if (!cards.length) return null;
+  return <div className={`extra-content-grid${placement === 'games' ? ' extra-content-in-games' : ''}`}>{cards.map((item, index) => <article className="extra-content-card" key={item.id || index}><span>COMMUNITY · NATION</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>;
+}
+
 function AccentHeading({ id, value }) {
   const sentences = value.trim().split(/(?<=[.!?])\s+/);
   const words = value.trim().split(/\s+/);
@@ -18,7 +25,7 @@ function AccentHeading({ id, value }) {
 export function Legend() {
   const { content } = useSiteContent();
   const text = content.text;
-  return (
+  return <>
     <section className="legend section-shell" id="lore" aria-labelledby="legend-title">
       <div className="legend-composition" data-reveal>
         <div className="legend-mark"><img src="/images/zombi-skull-emblem.jpg" alt="" width="1024" height="1024" loading="lazy" /></div>
@@ -34,13 +41,14 @@ export function Legend() {
         <a className="under-link" href="#games">{text['about.link']} <span aria-hidden="true">↘</span></a>
       </div>
     </section>
-  );
+    <CustomContentCards placement="about" />
+  </>;
 }
 
 export function GameHub() {
   const { content } = useSiteContent();
   const text = content.text;
-  const extraSections = content.extraSections || [];
+  const games = content.games || [];
   return (
     <section className="games-section" id="games" aria-labelledby="games-title">
       <div className="section-shell">
@@ -52,26 +60,14 @@ export function GameHub() {
           <p>{text['games.description']}</p>
         </div>
         <div className="game-grid">
-          <article className="game-card game-card-featured" data-reveal>
-            <div className="game-card-top"><span>01 · MMORPG</span><span className="game-card-tag">REGOLAMENTO DISPONIBILE</span></div>
-            <h3>{text['games.wow.name']}</h3>
-            <p>{text['games.wow.description']}</p>
-            <a href="#wow-rules">LEGGI IL REGOLAMENTO <span aria-hidden="true">↘</span></a>
-          </article>
-          <article className="game-card" data-reveal>
-            <div className="game-card-top"><span>02 · MMORPG</span><span className="game-card-mark">AION</span></div>
-            <h3>{text['games.aion.name']}</h3>
-            <p>{text['games.aion.description']}</p>
-            <a href="https://discord.gg/26kWMDbDf" target="_blank" rel="noreferrer">TROVA I COMPAGNI <span aria-hidden="true">↗</span></a>
-          </article>
-          <article className="game-card" data-reveal>
-            <div className="game-card-top"><span>03 · MULTIGAME</span><span className="game-card-mark">∞</span></div>
-            <h3>{text['games.other.name']}</h3>
-            <p>{text['games.other.description']}</p>
-            <a href="https://discord.gg/26kWMDbDf" target="_blank" rel="noreferrer">PARTECIPA SU DISCORD <span aria-hidden="true">↗</span></a>
-          </article>
+          {games.map((game, index) => <article className={`game-card${game.featured ? ' game-card-featured' : ''}`} data-reveal key={game.id || index}>
+            <div className="game-card-top"><span>{game.number || String(index + 1).padStart(2, '0')} · {game.category || 'MULTIGAME'}</span><span className={game.featured ? 'game-card-tag' : 'game-card-mark'}>{game.tag || 'NATION'}</span></div>
+            <h3>{game.title}</h3>
+            <p>{game.description}</p>
+            <a href={game.href || 'https://discord.gg/26kWMDbDf'} target={game.external === false ? undefined : '_blank'} rel={game.external === false ? undefined : 'noreferrer'}>{game.action || 'TROVA I COMPAGNI'} <span aria-hidden="true">{game.external === false ? '↘' : '↗'}</span></a>
+          </article>)}
         </div>
-        {extraSections.length > 0 && <div className="extra-content-grid">{extraSections.map((item, index) => <article className="extra-content-card" key={item.id || index}><span>NUOVO · NATION</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>}
+        <CustomContentCards placement="games" />
       </div>
     </section>
   );
@@ -80,7 +76,7 @@ export function GameHub() {
 export function WowRules() {
   const { content } = useSiteContent();
   const text = content.text;
-  return (
+  return <>
     <section className="wow-rules-section" id="wow-rules" aria-labelledby="wow-rules-title">
       <div className="section-shell">
         <div className="wow-rules-heading" data-reveal>
@@ -106,7 +102,8 @@ export function WowRules() {
         </div>
       </div>
     </section>
-  );
+    <CustomContentCards placement="rules" />
+  </>;
 }
 
 const reasons = [
@@ -141,7 +138,7 @@ export function WhyJoin() {
 export function Closing() {
   const { content } = useSiteContent();
   const text = content.text;
-  return (
+  return <>
     <section className="closing" aria-labelledby="closing-title">
       <div className="closing-art" aria-hidden="true"><img src="/images/zombi-mascot.webp" alt="" width="1600" height="2133" loading="lazy" /></div>
       <div className="closing-aura" aria-hidden="true" />
@@ -154,5 +151,6 @@ export function Closing() {
         </a>
       </div>
     </section>
-  );
+    <CustomContentCards placement="closing" />
+  </>;
 }

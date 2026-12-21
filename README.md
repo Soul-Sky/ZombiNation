@@ -11,7 +11,7 @@ npm run dev
 
 ## Pannello admin
 
-Il pannello è disponibile su `/admin`. I testi pubblici, le schede del regolamento e i contenuti aggiuntivi sono salvati in un progetto Supabase separato; il contatore mostra le visite anonime e non viene restituito alle richieste pubbliche. L'Edge Function `site-admin` verifica le sessioni e conserva le credenziali lato server. La prima password viene generata durante il provisioning e va cambiata dal pannello dopo il primo accesso.
+Il pannello è disponibile su `/admin`. Puoi aggiornare testi e descrizioni, aggiungere o rimuovere schede gioco, modificare le regole e inserire schede contenuto scegliendo in quale sezione mostrarle. I dati sono salvati in un progetto Supabase separato; il contatore mostra le visite anonime e non viene restituito alle richieste pubbliche. L'Edge Function `site-admin` verifica le sessioni e conserva le credenziali lato server. La prima password viene generata durante il provisioning e va cambiata dal pannello dopo il primo accesso.
 
 Il link Discord è impostato direttamente nel codice e presente in header, hero, invito finale e footer.
 

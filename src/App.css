@@ -346,6 +346,7 @@ main { position: relative; overflow: clip; }
 .extra-content-card > span { color: var(--green); font: 700 10px var(--display); letter-spacing: 1.5px; }
 .extra-content-card h3 { margin: 20px 0 10px; color: var(--bone); font: 400 30px var(--headline); }
 .extra-content-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.extra-content-grid:not(.extra-content-in-games) { width: var(--shell); margin: 14px auto 72px; }
 .admin-page { min-height: 100vh; padding: 36px max(24px, calc((100% - 1120px) / 2)) 90px; background: radial-gradient(ellipse at 86% 0, #1a2a14 0, transparent 38%), #080b09; color: var(--bone); }
 .admin-back { display: inline-block; color: var(--green); font: 700 12px var(--display); letter-spacing: 1.3px; }
 .admin-eyebrow { display: block; color: var(--green); font: 700 11px var(--display); letter-spacing: 1.7px; }
@@ -358,8 +359,8 @@ main { position: relative; overflow: clip; }
 .admin-login-card { width: min(460px, 100%); padding: clamp(25px, 5vw, 42px); border: 1px solid var(--line); background: #0c110ced; box-shadow: 0 30px 80px #0007; }
 .admin-login-card form, .admin-fields { display: grid; gap: 18px; }
 .admin-page label { display: grid; gap: 8px; color: #c3ccbd; font: 700 12px var(--display); letter-spacing: .45px; }
-.admin-page input, .admin-page textarea { width: 100%; border: 1px solid #c3dcae35; border-radius: 0; padding: 12px 13px; outline: 0; background: #070a07; color: var(--bone); font: 500 14px/1.6 'DM Sans', sans-serif; letter-spacing: 0; resize: vertical; }
-.admin-page input:focus, .admin-page textarea:focus { border-color: var(--green); box-shadow: 0 0 0 2px #b7f34a18; }
+.admin-page input, .admin-page textarea, .admin-page select { width: 100%; border: 1px solid #c3dcae35; border-radius: 0; padding: 12px 13px; outline: 0; background: #070a07; color: var(--bone); font: 500 14px/1.6 'DM Sans', sans-serif; letter-spacing: 0; resize: vertical; }
+.admin-page input:focus, .admin-page textarea:focus, .admin-page select:focus { border-color: var(--green); box-shadow: 0 0 0 2px #b7f34a18; }
 .admin-primary, .admin-secondary { min-height: 44px; padding: 0 16px; border: 1px solid var(--green); cursor: pointer; font: 800 12px var(--display); letter-spacing: 1px; }
 .admin-primary { background: var(--green); color: #091007; }
 .admin-secondary { background: transparent; color: var(--green); }
@@ -380,6 +381,10 @@ main { position: relative; overflow: clip; }
 .admin-fields { padding: 2px 18px 22px; }
 .admin-rule { display: grid; gap: 14px; margin: 0; padding: 18px 0; border: 0; border-top: 1px solid var(--line); }
 .admin-rule legend { padding: 0 8px 0 0; color: var(--green); font: 700 11px var(--display); letter-spacing: 1px; }
+.admin-game-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-game-fields > label:nth-child(4), .admin-game-fields > label:nth-child(6) { grid-column: span 2; }
+.admin-page .admin-checkbox { display: flex; align-items: center; gap: 9px; }
+.admin-page .admin-checkbox input { width: 18px; height: 18px; accent-color: var(--green); }
 .admin-delete { justify-self: start; border: 0; background: none; color: #e48b7d; cursor: pointer; font: 700 11px var(--display); letter-spacing: 1px; }
 .admin-password { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; align-items: end; gap: 14px; margin-top: 24px; padding: 22px; border: 1px solid var(--line); background: #0b100b; }
 .admin-password p { margin: 5px 0 0; font-size: 12px; }
@@ -408,6 +413,8 @@ main { position: relative; overflow: clip; }
   .admin-editor-head { align-items: flex-start; flex-direction: column; }
   .admin-editor-head .admin-primary { width: 100%; }
   .admin-password { grid-template-columns: 1fr; }
+  .admin-game-fields { grid-template-columns: 1fr; }
+  .admin-game-fields > label:nth-child(4), .admin-game-fields > label:nth-child(6) { grid-column: auto; }
   .admin-password h2 { margin-top: 8px; }
   .site-header nav a { font-size: 13px; }
   .hero-kicker { font-size: 10px; }
