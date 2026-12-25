@@ -141,6 +141,7 @@ export function Closing() {
   return <>
     <section className="closing" aria-labelledby="closing-title">
       <div className="closing-art" aria-hidden="true"><img src="/images/zombi-mascot.webp" alt="" width="1600" height="2133" loading="lazy" /></div>
+      <img className="closing-emblem" src="/images/alliance-lion-emblem.png" alt="" aria-hidden="true" width="322" height="600" />
       <div className="closing-aura" aria-hidden="true" />
       <div className="closing-content" data-reveal>
         <SectionLabel index="05">{text['closing.label']}</SectionLabel>
