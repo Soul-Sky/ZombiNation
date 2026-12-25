@@ -4,12 +4,13 @@ import Brand from './Brand.jsx';
 const discordInvite = 'https://discord.gg/26kWMDbDf';
 const facebookGroup = 'https://www.facebook.com/groups/1802707183851591';
 
-const onNewsPage = window.location.pathname.startsWith('/news');
-const sectionPrefix = onNewsPage ? '/' : '';
+const onSubPage = window.location.pathname !== '/' && !window.location.pathname.startsWith('/admin');
+const sectionPrefix = onSubPage ? '/' : '';
 const links = [
   ['LA COMMUNITY', `${sectionPrefix}#lore`],
   ['I GIOCHI', `${sectionPrefix}#games`],
   ['NEWS', '/news'],
+  ['RAID WOW', `${sectionPrefix}#raid`],
   ['REGOLE WOW', `${sectionPrefix}#wow-rules`],
 ];
 

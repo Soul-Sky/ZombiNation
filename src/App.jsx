@@ -12,6 +12,8 @@ import NewsPage from './components/NewsPage.jsx';
 import NewsSection from './components/NewsSection.jsx';
 import { SiteContentProvider } from './content/siteContent.js';
 import { useSiteContent } from './content/siteContent.js';
+import RaidPortal from './components/RaidPortal.jsx';
+import RaidHomeSection from './components/RaidHomeSection.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,6 +65,7 @@ function HomePage() {
       <Hero />
       <Legend />
       <GameHub />
+      <RaidHomeSection />
       {(content.news || []).some((item) => item.enabled !== false) && <NewsSection />}
       <WowRules />
       <WhyJoin />
@@ -75,6 +78,7 @@ function HomePage() {
 
 export default function App() {
   if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <AdminPage />;
+  if (window.location.pathname === '/raid' || window.location.pathname === '/raid/') return <RaidPortal />;
   if (window.location.pathname === '/news' || window.location.pathname === '/news/') return <SiteContentProvider><NewsPage /></SiteContentProvider>;
   return <SiteContentProvider><HomePage /></SiteContentProvider>;
 }

@@ -4,7 +4,7 @@ const discordInvite = 'https://discord.gg/26kWMDbDf';
 const facebookGroup = 'https://www.facebook.com/groups/1802707183851591';
 
 export default function SiteFooter() {
-  const sectionPrefix = window.location.pathname.startsWith('/news') ? '/' : '';
+  const sectionPrefix = window.location.pathname !== '/' && !window.location.pathname.startsWith('/admin') ? '/' : '';
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -14,6 +14,7 @@ export default function SiteFooter() {
           <a href={`${sectionPrefix}#lore`}>LA COMMUNITY</a>
           <a href={`${sectionPrefix}#games`}>I GIOCHI</a>
           <a href="/news">NEWS</a>
+          <a href={`${sectionPrefix}#raid`}>RAID WOW</a>
           <a href={`${sectionPrefix}#wow-rules`}>REGOLE WOW</a>
           <a href={discordInvite} target="_blank" rel="noreferrer">DISCORD ↗</a>
           <a className="footer-facebook" href={facebookGroup} target="_blank" rel="noreferrer" aria-label="Apri il gruppo Facebook Zombi Nation">

@@ -3,6 +3,8 @@
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/", "destination": "/index.html" },
     { "source": "/news", "destination": "/index.html" },
-    { "source": "/news/", "destination": "/index.html" }
+    { "source": "/news/", "destination": "/index.html" },
+    { "source": "/raid", "destination": "/index.html" },
+    { "source": "/raid/", "destination": "/index.html" }
   ]
 }

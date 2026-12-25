@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { apiRequest, defaultSiteContent } from '../content/siteContent.js';
+import { RaidAdmin } from './RaidPortal.jsx';
 
 const tokenKey = 'zombi-admin-session';
 const labels = {
@@ -103,6 +104,7 @@ export default function AdminPage() {
     <main className="admin-page">
       <header className="admin-top"><div><a className="admin-back" href="/">← SITO</a><span className="admin-eyebrow">ZOMBI NATION · PANNELLO DI CONTROLLO</span><h1>AREA ADMIN</h1></div><button className="admin-secondary" onClick={logout}>ESCI</button></header>
       <section className="admin-stats"><span className="admin-eyebrow">VISITATORI</span><strong>{visits === null ? '—' : Number(visits).toLocaleString('it-IT')}</strong><span>Visite anonime registrate dal sito</span></section>
+      <RaidAdmin token={token} />
       <div className="admin-editor-head"><div><h2>CONTENUTI DEL SITO</h2><p>Modifica i testi e salva per pubblicarli sulla home.</p></div><button className="admin-primary" onClick={save} disabled={busy}>{busy ? 'SALVATAGGIO…' : 'SALVA MODIFICHE'}</button></div>
       <div className="admin-groups">
         {groups.map(([group, entries]) => <section className="admin-panel" key={group}>
