@@ -78,7 +78,7 @@ function HomePage() {
 
 export default function App() {
   if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <AdminPage />;
-  if (window.location.pathname === '/raid' || window.location.pathname === '/raid/') return <RaidPortal />;
+  if (window.location.pathname.startsWith('/raid')) return <RaidPortal />;
   if (window.location.pathname === '/news' || window.location.pathname === '/news/') return <SiteContentProvider><NewsPage /></SiteContentProvider>;
   return <SiteContentProvider><HomePage /></SiteContentProvider>;
 }
