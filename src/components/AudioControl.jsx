@@ -2,9 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function AudioControl() {
   const audioRef = useRef(null);
+  const dockRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(35);
+  const [panelOpen, setPanelOpen] = useState(false);
+
+  useEffect(() => {
+    if (!panelOpen) return undefined;
+    const closeOnOutside = (event) => { if (!dockRef.current?.contains(event.target)) setPanelOpen(false); };
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setPanelOpen(false); };
+    document.addEventListener('pointerdown', closeOnOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => { document.removeEventListener('pointerdown', closeOnOutside); document.removeEventListener('keydown', closeOnEscape); };
+  }, [panelOpen]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -66,29 +77,28 @@ export default function AudioControl() {
     }
   };
 
-  const label = !isPlaying ? 'Attiva la musica' : isMuted ? 'Riattiva la musica' : 'Silenzia la musica';
-
   return (
     <>
       <audio ref={audioRef} src="/audio/zombi-nation.mp3" autoPlay loop preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} />
-      <div className="audio-dock" aria-label="Controlli musica">
-        <label className="audio-volume" title={`Volume musica ${volume}%`}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z" /><path d="M16 9a5 5 0 0 1 0 6" /></svg>
+      <div className={`audio-dock${panelOpen ? ' is-open' : ''}`} ref={dockRef} aria-label="Controlli musica">
+        {panelOpen && <div className="audio-popover" id="audio-controls">
+          <div className="audio-popover-head"><span>VOLUME MUSICA</span><b>{volume}%</b></div>
           <input type="range" min="0" max="100" step="1" value={volume} onChange={changeVolume} aria-label="Volume musica" aria-valuetext={`${volume}%`} />
-        </label>
+          <button className="audio-mute-action" type="button" onClick={toggleAudio}>{!isPlaying ? 'AVVIA MUSICA' : isMuted ? 'RIATTIVA AUDIO' : 'DISATTIVA AUDIO'}</button>
+        </div>}
         <button
           className={`audio-toggle${isPlaying && !isMuted ? ' is-playing' : ''}`}
           type="button"
-          onClick={toggleAudio}
-          aria-label={label}
-          aria-pressed={isPlaying && !isMuted}
-          title={label}
+          onClick={() => setPanelOpen((open) => !open)}
+          aria-label={`Controlli audio. Musica ${!isPlaying ? 'ferma' : isMuted ? 'muta' : 'attiva'}`}
+          aria-expanded={panelOpen}
+          aria-controls="audio-controls"
+          title="Controlli audio"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M4 10v4h3l5 4V6l-5 4H4Z" />
             {isPlaying && !isMuted ? <><path d="M16 9a5 5 0 0 1 0 6" /><path d="M18.5 6.5a8.5 8.5 0 0 1 0 11" /></> : <path d="m16 9 5 6m0-6-5 6" />}
           </svg>
-          <span>{!isPlaying ? 'ATTIVA MUSICA' : isMuted ? 'AUDIO MUTO' : 'MUSICA ON'}</span>
         </button>
       </div>
     </>

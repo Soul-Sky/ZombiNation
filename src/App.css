@@ -28,15 +28,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--green-light); o
 main { position: relative; overflow: clip; }
 .section-shell { width: var(--shell); margin-inline: auto; }
 .reading-line { position: fixed; z-index: 100; inset: 0 auto auto 0; width: 100%; height: 2px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #6e922f, var(--green), #efffcf); box-shadow: 0 0 14px #b7f34a75; pointer-events: none; }
-.audio-dock { position: fixed; z-index: 50; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 9px; }
-.audio-volume { height: 48px; width: 138px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 11px; border: 1px solid #b7f34a45; background: #080b09ed; color: var(--green-light); box-shadow: 0 8px 26px #0008; backdrop-filter: blur(12px); }
-.audio-volume svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.audio-volume input { width: 83px; height: 20px; margin: 0; accent-color: var(--green); cursor: pointer; }
-.audio-toggle { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 15px; border: 1px solid #b7f34a78; border-radius: 2px; background: #080b09ed; color: var(--green-light); box-shadow: 0 8px 26px #0008, 0 0 22px #b7f34a17; backdrop-filter: blur(12px); cursor: pointer; font: 800 12px var(--display); letter-spacing: 1.15px; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+.audio-dock { position: fixed; z-index: 50; right: 20px; bottom: 20px; display: flex; align-items: center; }
+.audio-toggle { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 1px solid #b7f34a70; border-radius: 50%; background: #080b09ed; color: var(--green-light); box-shadow: 0 7px 22px #0008, 0 0 18px #b7f34a15; backdrop-filter: blur(12px); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .audio-toggle:hover { transform: translateY(-2px); border-color: var(--green); background: #111a0e; }
-.audio-toggle svg { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.audio-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .audio-toggle.is-playing { background: #0c1409ef; }
 .audio-toggle:focus-visible { outline: 2px solid var(--green-light); outline-offset: 4px; }
+.audio-popover { position:absolute; right:0; bottom:calc(100% + 9px); width:205px; padding:13px 14px; border:1px solid #b7f34a55; background:#080b09f5; color:var(--bone); box-shadow:0 12px 30px #0009; backdrop-filter:blur(14px); }
+.audio-popover-head { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#c2cbb9; font:800 10px var(--display); letter-spacing:1px; }
+.audio-popover-head b { color:var(--green-light); font-size:11px; }
+.audio-popover input { display:block; width:100%; height:24px; margin:7px 0 3px; accent-color:var(--green); cursor:pointer; }
+.audio-mute-action { width:100%; min-height:30px; border:1px solid #b7f34a40; background:#101710; color:var(--green-light); cursor:pointer; font:800 10px var(--display); letter-spacing:.8px; }
+.audio-mute-action:hover { border-color:var(--green); background:#172114; }
 
 /* Header and wordmark */
 .site-header { position: fixed; z-index: 30; inset: 0 0 auto; height: 86px; padding-inline: clamp(24px, 6vw, 104px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d6efc01b; background: linear-gradient(180deg, #050806f2, #050806dc); backdrop-filter: blur(14px); }
@@ -218,11 +221,10 @@ main { position: relative; overflow: clip; }
 }
 
 @media (max-width: 760px) {
-  .audio-dock { right: 14px; bottom: 14px; gap: 7px; }
-  .audio-volume { width: 122px; height: 44px; gap: 7px; padding-inline: 8px; }
-  .audio-volume input { width: 73px; }
-  .audio-toggle { min-height: 44px; gap: 7px; padding-inline: 10px; font-size: 10px; letter-spacing: .7px; }
-  .audio-toggle svg { width: 17px; height: 17px; }
+  .audio-dock { right: 13px; bottom: 13px; }
+  .audio-toggle { width: 38px; height: 38px; }
+  .audio-toggle svg { width: 16px; height: 16px; }
+  .audio-popover { width:190px; }
   :root { --shell: calc(100% - 42px); }
   html { scroll-padding-top: 68px; }
   .site-header { height: 68px; padding-inline: 20px; background: #080b09ed; }
